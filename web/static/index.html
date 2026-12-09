@@ -115,9 +115,12 @@ async function analyze() { // отправляет текст на сервер
   if (!text.trim()) { showError("Введите текст"); return; }
 
   goEl.disabled = true;
-  metaEl.textContent = "Анализирую…";
+  metaEl.textContent = "Анализирую… Первый запрос может занять минуту или больше.";
   try {
-    const r = await fetch("/api/analyze", {
+    const apiBase = window.location.hostname.endsWith(".netlify.app")
+      ? "https://rki-text-classifier.onrender.com"
+      : "";
+    const r = await fetch(`${apiBase}/api/analyze`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ text, lang: "ru", mode: "complexity" })
