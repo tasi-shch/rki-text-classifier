@@ -189,10 +189,10 @@ def analyze_text(item: AnalyzeIn):
     }
     HISTORY.append({
         "time": datetime.now().isoformat(timespec="seconds"),
-        "text": item.text[:80],
         "mode": item.mode,
-        "result": result,
+        "chars": len(item.text),
     })
+    del HISTORY[:-100]  # Храним только последние 100 записей
     return response
 
 
